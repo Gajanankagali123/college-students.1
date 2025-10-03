@@ -1,0 +1,33 @@
+Import webbrowser
+webbrowser.open(“page.html”)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>College Info | Student Information System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="student_dashboard.html">Student Dashboard</a>
+    <a href="faculty_dashboard.html">Faculty Dashboard</a>
+    <a href="notes.html">Notes</a>
+    <a href="college_info.html" class="active">College Info</a>
+    <a href="index.html">Logout</a>
+  </nav>
+  <div class="container">
+    <h1>College Information</h1>
+    <div class="info-card">
+      <h2>XYZ Institute of Technology</h2>
+      <p><b>Address:</b> 123 College Road, City, State, 123456</p>
+      <p><b>Contact:</b> info@xyzcollege.edu | +91 98765 43210</p>
+      <p><b>About:</b> XYZ Institute of Technology, established in 1995, is a premier institution offering undergraduate and postgraduate programs in engineering and technology. The college is known for its excellent faculty, modern infrastructure, and vibrant campus life.</p>
+      <p><b>Departments:</b> Computer Science, Electronics, Mechanical, Civil, Electrical</p>
+      <p><b>Facilities:</b> Library, Hostel, Sports Complex, Labs, Wi-Fi Campus</p>
+    </div>
+  </div>
+</body>
+</html> 
+With open(“index.html”, “w”, encoding=“utf-8”) as file:
+file.write(college_info.html)

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Information System – Mini Project</title>
+  <meta name="description" content="A simple Student Information System using HTML, PHP, and MySQL. Student and faculty dashboards, notes upload, and more.">
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background: linear-gradient(120deg, #0f6cff 0%, #0f1724 100%);
+      color: #f4f6fb;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: rgba(10, 18, 32, 0.98);
+      border-radius: 18px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+      padding: 36px 28px 32px 28px;
+    }
+    h1 {
+      font-size: 2.3em;
+      margin-bottom: 0.2em;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    h2 {
+      color: #0f6cff;
+      margin-top: 1.8em;
+      margin-bottom: 0.5em;
+    }
+    .tagline {
+      color: #9aa6c0;
+      font-size: 1.2em;
+      margin-bottom: 1.5em;
+    }
+    .features, .structure {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .features li, .structure li {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 0;
+      color: #e6eef8;
+      font-size: 1.05em;
+      list-style: none;
+      box-shadow: 0 2px 8px rgba(15,108,255,0.07);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .features li:before {
+      content: '✔️';
+      margin-right: 10px;
+      color: #0f6cff;
+      font-size: 1.1em;
+    }
+    .structure li {
+      font-family: 'Fira Mono', 'Consolas', monospace;
+      color: #b6d0ff;
+      font-size: 1em;
+    }
+    .structure li:before {
+      content: '📄';
+      margin-right: 10px;
+      color: #0f6cff;
+    }
+    .code-block {
+      background: #101a2b;
+      color: #b6d0ff;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 0.98em;
+      overflow-x: auto;
+      margin: 18px 0;
+      font-family: 'Fira Mono', 'Consolas', monospace;
+    }
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+      color: #9aa6c0;
+      font-size: 1em;
+    }
+    @media (max-width: 700px) {
+      .features, .structure { grid-template-columns: 1fr; }
+      .container { padding: 18px 6vw; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Information System</h1>
+    <div class="tagline">A simple PHP + MySQL mini project for college</div>
+
+    <h2>Features</h2>
+    <ul class="features">
+      <li>Student & Faculty Login</li>
+      <li>Student Dashboard (view own details)</li>
+      <li>Faculty Dashboard (view all students)</li>
+      <li>Upload & Download Class Notes</li>
+      <li>College Info Page</li>
+      <li>MySQL Database with Sample Data</li>
+    </ul>
+
+    <h2>Folder Structure</h2>
+    <ul class="structure">
+      <li>index.php <span style="color:#9aa6c0">(Login Page)</span></li>
+      <li>student_dashboard.php</li>
+      <li>faculty_dashboard.php</li>
+      <li>notes.php</li>
+      <li>college_info.php</li>
+      <li>db.php <span style="color:#9aa6c0">(Database connection)</span></li>
+      <li>uploads/ <span style="color:#9aa6c0">(Notes storage)</span></li>
+      <li>sql_dump.sql <span style="color:#9aa6c0">(DB structure & sample data)</span></li>
+    </ul>
+
+    <h2>Database Structure (MySQL)</h2>
+    <div class="code-block">
+CREATE DATABASE student_info;<br>
+USE student_info;<br><br>
+-- Users (students + faculty)<br>
+CREATE TABLE users (<br>
+&nbsp;&nbsp;user_id INT AUTO_INCREMENT PRIMARY KEY,<br>
+&nbsp;&nbsp;name VARCHAR(100),<br>
+&nbsp;&nbsp;email VARCHAR(100) UNIQUE,<br>
+&nbsp;&nbsp;password VARCHAR(100),<br>
+&nbsp;&nbsp;role ENUM('student','faculty')<br>
+);<br><br>
+-- Student Details<br>
+CREATE TABLE students (<br>
+&nbsp;&nbsp;student_id INT AUTO_INCREMENT PRIMARY KEY,<br>
+&nbsp;&nbsp;user_id INT,<br>
+&nbsp;&nbsp;roll_no VARCHAR(20),<br>
+&nbsp;&nbsp;department VARCHAR(50),<br>
+&nbsp;&nbsp;year INT,<br>
+&nbsp;&nbsp;attendance INT,<br>
+&nbsp;&nbsp;marks INT,<br>
+&nbsp;&nbsp;FOREIGN KEY (user_id) REFERENCES users(user_id)<br>
+);<br><br>
+-- Notes Table<br>
+CREATE TABLE notes (<br>
+&nbsp;&nbsp;note_id INT AUTO_INCREMENT PRIMARY KEY,<br>
+&nbsp;&nbsp;title VARCHAR(255),<br>
+&nbsp;&nbsp;file_path VARCHAR(255),<br>
+&nbsp;&nbsp;uploaded_by INT,<br>
+&nbsp;&nbsp;FOREIGN KEY (uploaded_by) REFERENCES users(user_id)<br>
+);
+    </div>
+
+    <h2>How it Works</h2>
+    <ul class="features">
+      <li>Students log in to view their details and download notes</li>
+      <li>Faculty log in to view all students and upload notes</li>
+      <li>Notes are stored in the <b>uploads/</b> folder</li>
+      <li>Simple, clean UI for easy navigation</li>
+    </ul>
+
+    <div class="footer">
+      &copy; 2025 Student Info System Mini Project &mdash; HTML + PHP + MySQL
+    </div>
+  </div>
+</body>
+</html>
+
